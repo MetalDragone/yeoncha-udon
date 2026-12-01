@@ -227,12 +227,13 @@ body.has-dock main.col{padding-bottom:110px}
 .toc a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* 같이 가는 사람 */
-.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .mate{display:flex;align-items:center;gap:14px;padding:16px 18px;position:relative;overflow:hidden;min-height:96px}
 .mate .med{width:58px;height:58px;flex:none;transform-origin:50% 100%}
 .mate .med svg{width:100%;height:100%;display:block}
 .mate p{flex:1;min-width:0;padding-right:44px}
 .mate p b{display:block;font-size:var(--t-l);font-weight:800;line-height:1.4;white-space:nowrap}
+.mate p small{display:inline-block;margin-top:4px;font-size:var(--t-xs);font-weight:800;color:var(--mint-deep);background:var(--mint-wash);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .mark{position:absolute;right:12px;top:12px;border:3px solid var(--red);color:var(--red);border-radius:var(--r-s);padding:3px 10px;font-size:var(--t-l);font-weight:900;transform:rotate(-10deg);opacity:0}
 .crew.go .med{animation:press .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*.55s)}
 .crew.go .mark{animation:inked .35s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.55s + .42s)}
@@ -446,7 +447,7 @@ var DAYS=[
   ['16:30쯤','리무진 버스로 시내','숙소에 가까운 정류장에서 내려요. 가와라마치(瓦町)까지 30분쯤, 다카마쓰역까지 45분쯤 걸려요.'],
   ['19:00','같이 저녁 (원하는 커플만)','뼈째 구운 닭다리로 유명한 호네쓰키도리 잇카쿠를 저장해 두었어요.',0,'ikkaku']]},
  {n:'16',w:'토',map:'sat',t:'우동 세 그릇, 서쪽 바다에서 노을',sub:'하루 종일 같이 움직이고 밤엔 다 같이 한잔',rows:[
-  ['08:00','다카마쓰역 근처에서 렌터카 받기','일행이 다 타는 7~8인승 미니밴 1대예요. 고속도로 스마트IC는 ETC 전용이라 ETC 카드를 꼭 같이 빌려요.'],
+  ['08:00','다카마쓰역 근처에서 렌터카 받기','일행 8명이 다 타는 8인승 미니밴 1대예요. 고속도로 스마트IC는 ETC 전용이라 ETC 카드를 꼭 같이 빌려요.'],
   ['09:00','야마고에 우동','날달걀에 비벼 먹는 가마타마 우동이 처음 시작된 집이에요. 토요일엔 손님이 2천 명 넘게 와서 문 여는 시간에 맞춰 가요.',1,'yamagoe'],
   ['10:10','사누키 우동 가모','야마고에에서 차로 20분쯤. 논 옆 벤치에 앉아 먹는 집이에요. 토요일은 13시쯤 닫아요.',1,'gamou'],
   ['11:05','히노데 제면소에서 줄 서기','가모에서 15분. 11:30부터 12:30까지 한 시간만 먹을 수 있는 집이에요.',1,'hinode'],
@@ -554,9 +555,9 @@ function plan(){
   return h+'</div>'}).join('');
 }
 var TILT=[-6,4,-2,7,-5,3,-8];
-var CREW=[['김예나','함영준'],['김소연','최철용'],['최혜지','김용대']];
+var CREW=[['김예나','함영준'],['김소연','최철용'],['최혜지','김용대'],['박예슬','이무연','16~17일 함께해요']];
 function crew(){
- return '<div class="crew" id="crew">'+CREW.map(function(c,i){return '<div class="card mate" style="--i:'+i+'"><span class="med" aria-hidden="true">'+MED.replace(/mt-c/g,'mt-c'+i).replace(' role="img" aria-label="메드 투어"','')+'</span><p><b>'+c[0]+'</b><b>'+c[1]+'</b></p><span class="mark">확정</span></div>'}).join('')+'</div>';
+ return '<div class="crew" id="crew">'+CREW.map(function(c,i){return '<div class="card mate" style="--i:'+i+'"><span class="med" aria-hidden="true">'+MED.replace(/mt-c/g,'mt-c'+i).replace(' role="img" aria-label="메드 투어"','')+'</span><p><b>'+c[0]+'</b><b>'+c[1]+'</b>'+(c[2]?'<small>'+c[2]+'</small>':'')+'</p><span class="mark">확정</span></div>'}).join('')+'</div>';
 }
 var crewObs=null;
 function watchCrew(){
@@ -582,7 +583,7 @@ function carSec(){
  return '<section id="car"><h2>렌터카</h2><p class="lede">토요일 08:00에 다카마쓰역 앞에서 빌려 일요일 11:30에 같은 곳에 반납해요. 역 앞에 오릭스, 닛폰, 닛산, 버짓, 토요타 렌터카가 걸어서 1~2분 거리에 모여 있어요.</p>'
  +'<div class="card"><ol class="steps">'
  +'<li><b>운전할 사람 정하고 국제운전면허증 받기</b><span>경찰서나 운전면허시험장에서 발급해요. 카운터에서 국제운전면허증, 한국 운전면허증, 여권 세 가지를 다 보여줘야 해요. 국제운전면허증은 발급일부터 1년 동안 써요.</span></li>'
- +'<li><b>예약 사이트에서 날짜와 차종으로 검색</b><span>출발과 반납을 다카마쓰역(高松駅)으로, 1월 16일 08:00부터 17일 11:30까지 넣고 미니밴(7~8인승)을 골라요. 일본 예약 사이트 '+link('https://jcation.com/rentacar/prefecture-kagawa/station-takamatsu/cartype-minivan/','J-cation')+'이나 '+link('https://skyticket.jp/rentacar/','스카이티켓')+'은 면책보상이 들어간 값으로 비교돼요. 한국어가 편하면 트립닷컴이나 스카이스캐너 렌터카도 돼요.</span></li>'
+ +'<li><b>예약 사이트에서 날짜와 차종으로 검색</b><span>출발과 반납을 다카마쓰역(高松駅)으로, 1월 16일 08:00부터 17일 11:30까지 넣고 미니밴(8인승)을 골라요. 일본 예약 사이트 '+link('https://jcation.com/rentacar/prefecture-kagawa/station-takamatsu/cartype-minivan/','J-cation')+'이나 '+link('https://skyticket.jp/rentacar/','스카이티켓')+'은 면책보상이 들어간 값으로 비교돼요. 한국어가 편하면 트립닷컴이나 스카이스캐너 렌터카도 돼요.</span></li>'
  +'<li><b>옵션 세 가지 확인</b><span>ETC 카드(하루 330엔쯤, 스마트IC는 ETC 차만 지나가요), 면책보상(CDW), 사고가 나면 따로 내는 영업손실 보상(NOC)까지 넣으면 마음 편해요.</span></li>'
  +'<li><b>무료 취소 기한 메모</b><span>예약 화면에 무료로 취소할 수 있는 날짜가 나와요. 일정이 바뀌면 이 날짜 안에 취소하고 다시 잡아요.</span></li>'
  +'<li><b>기름 가득 채워서 반납</b><span>일본 렌터카는 받은 그대로 기름을 가득 채워 돌려줘요. 반납 직전 역 근처 주유소에서 넣어요.</span></li>'
