@@ -328,6 +328,23 @@ body.has-dock main.col{padding-bottom:110px}
 .hmap{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:var(--r-m);border:1.5px solid var(--rule);font-size:var(--t-ms);font-weight:800;text-decoration:none;color:var(--ink)}
 .hmap:hover{border-color:var(--ink)}
 .hmap svg{width:18px;height:18px;color:var(--mint-deep)}
+.subh{font-size:var(--t-xl);font-weight:800;margin:26px 0 8px}
+.nightbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
+.nightbar div{border-radius:var(--r-m);padding:10px 8px;text-align:center}
+.nightbar .ab{background:var(--mint);color:var(--on-mint)}
+.nightbar .ht{background:var(--ink);color:#fff}
+.nightbar span{display:block;font-size:var(--t-xs);font-weight:700;opacity:.85}
+.nightbar b{display:block;font-size:var(--t-ms);font-weight:800}
+.nightbar em{display:block;font-style:normal;font-size:var(--t-xs);font-weight:700;opacity:.85}
+.sk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;font-size:var(--t-s);font-weight:900;margin-right:8px;vertical-align:2px}
+.stag{display:inline-block;font-style:normal;font-size:var(--t-xs);font-weight:800;color:var(--on-mint);background:var(--mint-wash);border-radius:6px;padding:2px 8px;vertical-align:3px;white-space:nowrap}
+.spec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.spec li{background:var(--bg);border-radius:var(--r-s);padding:7px 10px}
+.spec span{display:block;font-size:var(--t-xs);font-weight:700;color:var(--sub)}
+.spec b{display:block;font-size:var(--t-m);font-weight:800}
+.nights.two{grid-template-columns:repeat(3,1fr)}
+.nights.one{grid-template-columns:1fr}
+.hbody .hmap+.hmap{margin-top:-2px}
 
 /* 날씨 칸 */
 .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 18px 6px}
@@ -593,7 +610,7 @@ function carSec(){
  +'<li><span>우리 일정 요금<small>27시간 반이라 7시간 요금보다 올라가요. 위 날짜로 검색해서 확정되면 여기 적을게요.</small></span><b>예약 후 공유</b></li>'
  +'<li><span>버짓 렌터카 다카마쓰역 앞 영업시간<small>08:00 픽업이 돼요. 다른 가게도 예약 전에 시간 확인해요.</small></span><b class="num">08:00~19:00</b></li>'
  +'</ul></div>'
- +'<p class="small">토요일 밤에 차를 세워 둘 숙소는 주차장이 있는지 미리 물어봐요. 일본은 차가 왼쪽으로 다니고, 운전석이 오른쪽이에요.</p></section>';
+ +'<p class="small">토요일 밤에는 숙소 근처 공영 주차장에 세워요(숙소 칸 참고). 일본은 차가 왼쪽으로 다니고, 운전석이 오른쪽이에요.</p></section>';
 }
 var HOTELS=[
  {n:'도미인 다카마쓰',q:'ドーミーイン高松',area:'가와라마치, 마루가메마치 상점가 2분',rate:'4.1',cnt:'1,465',p:[90297,157167,112871],
@@ -606,7 +623,7 @@ var HOTELS=[
   img:['g','AABkmLfNcQinIgww1R__wDjrUHMLUoO8xxXBtipopJZ3sxs3FfJb-NADk9ob7fmQkYsZpEY7aq2q_suXcuwCMn-cjGw8ShKsK23rpvRR8RwijjZfMitDTwHkw17e3O-Yprg8fB1oyg4q'],
   am:['꼭대기층 천연 온천','노천탕','사우나','밤 라멘 무료','무료 Wi-Fi','유료 주차'],
   pro:['꼭대기층 대욕장이 진짜 온천물이에요','조식에 우동이 세 종류 나와요. 조식 평이 가장 좋아요','리무진 버스 정류장이 가깝고 길 건너 편의점이 있어요'],
-  con:['방은 작은 편이에요','토요일 밤이 이 목록에서 가장 비싸요'],
+  con:['방은 작은 편이에요','이 목록에서 일요일 밤도 가장 비싼 편이에요'],
   rv:'조식과 온천 칭찬이 압도적이고, 안내문에 한국어가 같이 있어 편했다는 후기가 있어요.'},
  {n:'다이와 로이넷 호텔 다카마쓰',q:'ダイワロイネットホテル高松',area:'마루가메마치 상점가 안, 포켓몬센터 건물 위',rate:'4.2',cnt:'1,367',p:[105313,153187,84796],
   img:['c','Daiwa Roynet Hotel Takamatsu.JPG'],
@@ -623,7 +640,7 @@ var HOTELS=[
  {n:'위베이스 다카마쓰',q:'WeBase 高松',area:'가와라마치, 효고마치 상점가 바로 옆',rate:'4.2',cnt:'1,062',p:[63803,72119,63803],
   img:['g','AABkmLc5xWIeICrrTVRDl4XQLN9PxIOUJstAcBAw8wmRS5vXsHxA1Y17Vjr3bdUI1GoOhvh19DJQnPn2LkaEZ0L47I6bTc4rlm7jdtpMisMhf4Jzz4fbGNvyQ88Bcy1XzPcXadBfsaDKHg'],
   am:['조식 뷔페','공용 주방','코인 세탁','여성 전용층','매일 수건 교체','무료 Wi-Fi','주차 가능'],
-  pro:['3박 합계가 이 목록에서 가장 싸요','윗층은 시내 전망과 노을이 좋고 침대가 편해요','3인실은 샤워실과 화장실이 따로 있고, 한국어 하는 직원이 있어요'],
+  pro:['효고마치 상점가 바로 옆이라 시내 어디든 걸어가요','윗층은 시내 전망과 노을이 좋고 침대가 편해요','3인실은 샤워실과 화장실이 따로 있고, 한국어 하는 직원이 있어요'],
   con:['방이 작고 도로 소음이 들린다는 후기가 있어요','예전 호텔을 고친 건물이라 청소가 아쉬웠다는 말이 가끔 있어요'],
   rv:'가격과 위치 이야기가 가장 많고, 조식 메뉴가 다양하다는 후기가 이어져요.'},
  {n:'다카마쓰 파크 호텔',q:'高松パークホテル',area:'다카마쓰역과 가와라마치 사이, 상점가 끝에서 10분쯤',rate:'4.2',cnt:'200',p:[75013,84386,60198],
@@ -645,16 +662,79 @@ var HOTELS=[
   con:['번화가 가와라마치까지 걸어서 15분쯤이에요','오래된 건물이에요'],
   rv:'위치 이야기가 압도적이에요. 한국어 하는 프런트 직원이 있다는 후기도 있어요.'}
 ];
-var NIGHTS=['1/15 금','1/16 토','1/17 일'];
+var Y17={'도미인 다카마쓰':16000,'도미인 다카마쓰 중앙공원 앞':18900,'다이와 로이넷 호텔 다카마쓰':13774,'코코 호텔 다카마쓰':9998,'위베이스 다카마쓰':11600,'다카마쓰 파크 호텔':7832,'컴포트 호텔 다카마쓰':10400,'JR 호텔 클레멘트 다카마쓰':16600};
+var AB='https://www.airbnb.co.kr/rooms/',ABQ='?check_in=2027-01-15&check_out=2027-01-17&adults=8',MC='https://a0.muscache.com/im/pictures/hosting/';
+var STAYS=[
+ {k:'A',n:'리쓰린 공원 옆 집 2채',tag:'가성비 추천',area:'JR 리쓰린코엔기타구치역 근처, 가와라마치역까지 1.6km쯤',rate:'4.96',cnt:'52',price:722861,
+  img:MC+'Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDIzOTEwNDk=/original/427f57d9-d54d-4b7d-b7f6-7cf896667456.jpeg',
+  spec:[['침실','5개, 싱글 11'],['욕실','2.5 (집마다 따로)'],['최대','11명'],['허가','第40159号']],
+  am:['집 2채','주방 2개','무료 주차 1대','세탁기','슈퍼호스트'],
+  pro:['3층집과 2층집이 붙어 있어서 2커플씩 욕실, 화장실, 주방을 따로 써요','욕실 많은 후보 중 가장 싸요','숙소에 무료 주차 1대가 있어요'],
+  con:['주택가라 밤 9시 이후 큰 소리, 음악, 모임이 안 돼요','침대가 모두 싱글이에요','기차 소리와 공원 쪽 벌레가 있을 수 있다고 적혀 있어요','번화가까지 걸어서 20분쯤이에요'],
+  links:[['42391049','숙소 보기']]},
+ {k:'B',n:'The PORT 306 + 리야드 베이스 507',tag:'시내 추천',area:'둘 다 가타하라마치역 1분, 상점가 바로 옆',rate:'4.78 / 4.92',cnt:'55 / 62',price:476581+508317,
+  img:MC+'Hosting-1659845229301488829/original/fafce9c3-a904-4eca-93c2-4ed022fe1483.jpeg',
+  spec:[['침실','3개 + 2개'],['욕실','2 (숙소마다 1)'],['최대','6명 + 6명'],['허가','第40446号, 第40386号']],
+  am:['숙소 2곳','상점가 직결','엘리베이터','주방','슈퍼호스트'],
+  pro:['두 숙소가 같은 역 앞이라 걸어서 1~2분이에요','커플마다 방이 있고 욕실이 2개예요','츠루마루와 시내 가게까지 걸어가기 가장 편해요'],
+  con:['거실이 둘로 나뉘어서 모일 때는 한쪽으로 모여요','오래된 건물이고 기차와 건널목 소리가 들린다고 적혀 있어요','두 곳을 같은 날짜로 동시에 잡아야 해요'],
+  links:[['1659845229301488829','The PORT 306'],['1481187400195436364','리야드 베이스 507']],q4:1},
+ {k:'C',n:'Est603 + 가와라마치 2침실',area:'가와라마치역 걸어서 2분, 5분',rate:'4.97 / 4.81',cnt:'92 / 57',price:466859+489883,
+  img:MC+'Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQwNTQyNDAzOTc0NTEyODc5MQ==/original/a3a30e10-e569-4775-9ed8-ac4fde827602.jpeg',
+  spec:[['침실','2개 + 2개'],['욕실','2 (숙소마다 1)'],['최대','4명 + 5명'],['허가','第40343号, 확인 못 함']],
+  am:['숙소 2곳','가와라마치역 2분','주방','세탁기','슈퍼호스트'],
+  pro:['가와라마치역에 가장 가까워요','커플마다 방이 있고 욕실이 2개예요','두 곳 모두 슈퍼호스트예요'],
+  con:['두 숙소가 걸어서 5분쯤 떨어져 있어요','Est603은 퀸 1개, 싱글 1개, 소파베드라 한 커플은 따로 자요','두 번째 숙소의 허가번호는 확인하지 못했어요'],
+  links:[['1405424039745128791','Est603'],['1193724149352297660','가와라마치 2침실']],q4:1},
+ {k:'D',n:'다카마쓰 아트 인',area:'하나조노역 4분, 가와라마치역까지 걸어서 15분',rate:'4.94',cnt:'110',price:882654,
+  img:MC+'Hosting-1430069755149475237/original/5ca152ce-17de-4d97-8456-4927e30eb616.jpeg',
+  spec:[['침실','3개 + 다다미 거실'],['욕실','2'],['최대','8명'],['허가','第40344号']],
+  am:['무료 주차 2대','자전거 2대','식기세척기','세탁 건조기','슈퍼호스트'],
+  pro:['한 집에 다 같이 있으면서 욕실이 2개예요','후기가 많고 평이 좋아요','일요일 아침 우동 바카이치다이까지 걸어서 3분이에요'],
+  con:['침실이 3개라 한 커플은 다다미 거실에서 이불을 깔아요','호스트는 4~6명을 권해요'],
+  links:[['1430069755149475237','숙소 보기']]},
+ {k:'E',n:'최대 24명 독채',area:'가와라마치역 걸어서 12분, 리쓰린 공원 12분',rate:'5.0',cnt:'15',price:1245466,
+  img:MC+'Hosting-1655186186218771900/original/40ca2e4a-9b56-4402-9007-6a15da0c1fa5.png',
+  spec:[['침실','일본식 2 + 서양식 2'],['욕실','샤워실 2, 화장실 2'],['최대','24명'],['허가','第40463号']],
+  am:['넓은 거실','에어컨 7대','주방','세탁 건조기','슈퍼호스트'],
+  pro:['방 4개라 커플마다 방을 쓰고, 샤워실과 화장실이 2개씩이에요','다 같이 모일 거실이 넓어요'],
+  con:['후보 중 가장 비싸요','침대는 더블 3개뿐이고 나머지는 이불이에요','주차는 근처 유료 주차장이에요'],
+  links:[['1655186186218771900','숙소 보기']]}
+];
+function stayCard(h,i){
+ var links=h.links.map(function(l){return '<a class="hmap" href="'+esc(AB+l[0]+ABQ.replace('adults=8','adults='+(h.q4?4:8)))+'" target="_blank" rel="noopener">에어비앤비에서 '+l[1]+'</a>'}).join('');
+ return '<article class="card hotel" id="s'+h.k+'"><figure class="hphoto"><img src="'+esc(h.img+'?im_w=720')+'" alt="'+h.n+'" loading="lazy" referrerpolicy="no-referrer" width="720" height="480"></figure><div class="hbody">'
+ +'<div class="htop"><h3><span class="sk">'+h.k+'</span>'+h.n+(h.tag?' <em class="stag">'+h.tag+'</em>':'')+'</h3><span class="score num">★ '+h.rate+'<small>후기 '+h.cnt+'개</small></span></div>'
+ +'<p class="where">'+h.area+'</p>'
+ +'<ul class="spec">'+h.spec.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join('')+'</ul>'
+ +'<ul class="chips">'+h.am.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'
+ +'<div class="pc"><div><b>좋은 점</b><ul>'+h.pro.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="con"><b>아쉬운 점</b><ul>'+h.con.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'
+ +'<div class="nights two num"><div><span>2박 총액</span><b>'+won(h.price)+'</b></div><div class="sum"><span>3커플 커플당</span><b>'+won(Math.round(h.price/14*4))+'</b></div><div class="sum"><span>예슬·무연</span><b>'+won(Math.round(h.price/14*2))+'</b></div></div>'
+ +links+'</div></article>';
+}
 function staySec(){
- var sums=HOTELS.map(function(h){return h.p[0]+h.p[1]+h.p[2]}),min=Math.min.apply(null,sums);
- return '<section id="stay"><h2>숙소</h2><p class="lede">가와라마치 쪽으로 같이 잡으면 토요일 아침 렌터카 받으러 갈 때와 밤에 츠루마루 갈 때 모이기 쉬워요. 토요일 밤이 세 밤 중 가장 비싸요.</p>'
- +'<div class="areas"><div class="card area"><h3>가와라마치</h3><p>상점가, 식당, 술집이 모여 있는 번화가예요. 토요일 밤 츠루마루와 금요일 저녁 잇카쿠까지 걸어가요.</p><span class="for">밤에 놀기 좋아요</span></div>'
- +'<div class="card area"><h3>다카마쓰역 주변</h3><p>렌터카 가게와 리무진 버스 종점이 있어요. 번화가까지는 걸어서 15분쯤 걸려요.</p><span class="for">렌터카 받기 편해요</span></div></div>'
- +(function(){var mx=Math.max.apply(null,sums);var ord=HOTELS.map(function(h,i){return i}).sort(function(a,b){return sums[a]-sums[b]});
-  return '<div class="card cmp"><div class="cmp-h"><span>숙소, 3박 합계가 싼 순서</span><span>평점</span><span>3박 합계(원)</span></div><ol>'
-  +ord.map(function(i){var h=HOTELS[i];return '<li'+(sums[i]===min?' class="low"':'')+'><a href="#h'+i+'"><span class="nm"><b>'+h.n+'</b><small>토요일 밤 '+won(h.p[1])+'원</small></span><span class="rt num">★ '+h.rate+'</span><span class="tot num"><b>'+won(sums[i])+'</b><span class="bar"><i style="width:'+Math.round(sums[i]/mx*100)+'%"></i></span></span></a></li>'}).join('')+'</ol></div>'})()
- +HOTELS.map(function(h,i){var sum=sums[i];
+ var smin=Math.min.apply(null,STAYS.map(function(h){return h.price})),smax=Math.max.apply(null,STAYS.map(function(h){return h.price}));
+ var sord=STAYS.map(function(h,i){return i}).sort(function(a,b){return STAYS[a].price-STAYS[b].price});
+ var hmin=Math.min.apply(null,HOTELS.map(function(h){return Y17[h.n]})),hmax=Math.max.apply(null,HOTELS.map(function(h){return Y17[h.n]}));
+ var hord=HOTELS.map(function(h,i){return i}).sort(function(a,b){return Y17[HOTELS[a].n]-Y17[HOTELS[b].n]});
+ return '<section id="stay"><h2>숙소</h2><p class="lede">금요일과 토요일 두 밤은 에어비앤비에서 다 같이 자요. 금요일은 3커플, 토요일은 예슬·무연 커플까지 4커플이에요. 일요일 밤은 3커플이 각자 호텔을 잡아요.</p>'
+ +'<div class="nightbar num" role="img" aria-label="15일 금요일과 16일 토요일은 에어비앤비, 17일 일요일은 각자 호텔"><div class="ab"><span>1/15 금</span><b>에어비앤비</b><em>3커플</em></div><div class="ab"><span>1/16 토</span><b>에어비앤비</b><em>4커플</em></div><div class="ht"><span>1/17 일</span><b>각자 호텔</b><em>3커플</em></div></div>'
+ +'<h3 class="subh">1월 15~17일 에어비앤비</h3><p class="small">욕실이 많은 곳 위주로 골랐어요. 시내에 침실 4개, 욕실 2개 이상인 집이 거의 없어서, 집 두 채를 붙여 쓰거나 가까운 숙소 두 곳을 나눠 잡는 방법이 욕실 문제를 가장 확실하게 풀어요. 차는 토요일 밤 공영 주차장에 세워요.</p>'
+ +'<div class="card cmp"><div class="cmp-h"><span>숙소, 2박 총액이 싼 순서</span><span>평점</span><span>2박 총액(원)</span></div><ol>'
+ +sord.map(function(i){var h=STAYS[i];return '<li'+(h.price===smin?' class="low"':'')+'><a href="#s'+h.k+'"><span class="nm"><b>'+h.k+'. '+h.n+'</b><small>욕실 '+h.spec[1][1]+'</small></span><span class="rt num">★ '+h.rate.split(' ')[0]+'</span><span class="tot num"><b>'+won(h.price)+'</b><span class="bar"><i style="width:'+Math.round(h.price/smax*100)+'%"></i></span></span></a></li>'}).join('')+'</ol></div>'
+ +STAYS.map(stayCard).join('')
+ +'<div class="card"><ul class="kv">'
+ +'<li><span>나눠 내는 법<small>1박마다 묵은 사람 수로 나눠요. 금요일 6명, 토요일 8명이라 모두 14인박이고, 3커플은 커플당 4인박, 예슬·무연은 2인박이에요.</small></span><b>14인박</b></li>'
+ +'<li><span>예약 인원<small>처음부터 8명으로 예약해요(B, C는 숙소마다 4명). 외국인은 모두 여권을 등록해서, 둘째 날 오는 두 사람도 미리 호스트에게 알려요.</small></span><b>8명</b></li>'
+ +'<li><span>결제 통화<small>에어비앤비는 숙소 통화와 다른 통화로 내면 환전 수수료를 따로 받아요. 결제 화면에서 엔화로 바꾸고, 해외 결제 수수료가 없는 카드(트래블 카드 등)로 내는 게 보통 가장 싸요. 결제 직전에 원화와 엔화 금액을 한 번 비교해 봐요.</small></span><b>엔화</b></li>'
+ +'<li><span>공영 주차장 (토요일 밤 1대)<small>가와라마치역 지하 시영주차장은 밤 최대 800엔쯤, 높이 2.0m까지예요. 마루가메마치 쪽 Times 주차장은 2.1m까지 들어가요. 빌릴 미니밴 높이를 확인해요.</small></span><b class="num">800엔~</b></li>'
+ +'</ul></div>'
+ +'<h3 class="subh">1월 17일 일요일 밤 호텔 (3커플)</h3>'
+ +'<div class="areas"><div class="card area"><h3>가와라마치</h3><p>상점가, 식당, 술집이 모여 있는 번화가예요. 일요일 오후 쇼핑하고 들어가기 편해요.</p><span class="for">밤에 놀기 좋아요</span></div>'
+ +'<div class="card area"><h3>다카마쓰역 주변</h3><p>리무진 버스 종점이 있어요. 월요일 아침 공항 가기 편해요.</p><span class="for">공항 가기 편해요</span></div></div>'
+ +'<div class="card cmp"><div class="cmp-h"><span>호텔, 1/17 일 1박이 싼 순서</span><span>평점</span><span>1박(엔)</span></div><ol>'
+ +hord.map(function(i){var h=HOTELS[i],y=Y17[h.n];return '<li'+(y===hmin?' class="low"':'')+'><a href="#h'+i+'"><span class="nm"><b>'+h.n+'</b><small>'+h.area+'</small></span><span class="rt num">★ '+h.rate+'</span><span class="tot num"><b>'+won(y)+'</b><span class="bar"><i style="width:'+Math.round(y/hmax*100)+'%"></i></span></span></a></li>'}).join('')+'</ol></div>'
+ +HOTELS.map(function(h,i){var y=Y17[h.n];
   var src=h.img[0]==='g'?gimg(h.img[1],720,480):cimg(h.img[1],720);
   var photo='<figure class="hphoto"><img src="'+esc(src)+'" alt="'+h.n+'" loading="lazy" referrerpolicy="no-referrer" width="720" height="480"></figure>';
   return '<article class="card hotel" id="h'+i+'">'+photo+'<div class="hbody">'
@@ -663,11 +743,10 @@ function staySec(){
   +'<ul class="chips">'+h.am.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'
   +'<div class="pc"><div><b>좋은 점</b><ul>'+h.pro.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="con"><b>아쉬운 점</b><ul>'+h.con.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'
   +'<p class="rv"><b>후기 요약</b>'+h.rv+'</p>'
-  +'<div class="nights num">'+h.p.map(function(p,j){return '<div><span>'+NIGHTS[j]+'</span><b>'+won(p)+'</b></div>'}).join('')
-  +'<div class="sum'+(sum===min?' low':'')+'"><span>3박</span><b>'+won(sum)+'</b></div></div>'
+  +'<div class="nights one num"><div class="sum'+(y===hmin?' low':'')+'"><span>1/17 일 1박, 2인 1실</span><b>'+won(y)+'엔</b></div></div>'
   +'<a class="hmap" href="'+esc(gq(h.q))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>구글 지도에서 위치 보기</a>'
   +'</div></article>'}).join('')
- +'<p class="small">가격은 11월 18일 밤 구글 호텔에서 1월 15일부터 하루씩, 성인 2명 1객실로 조회한 1박 최저가예요(원). 예약 사이트와 객실 종류에 따라 달라지고 날짜가 다가오면 바뀌어요. 평점, 편의시설, 후기는 같은 날 구글 호텔 페이지에서 확인해 요약했어요.</p></section>';
+ +'<p class="small">에어비앤비 가격은 12월 1일 1월 15~17일, 성인 8명(B, C는 숙소마다 4명)으로 조회한 수수료 포함 총액이에요. 커플당 금액은 1인박으로 나눈 값이에요. 허가번호는 다카마쓰시 보건소의 여관업 허가번호예요. 호텔 가격은 12월 1일 라쿠텐 트래블에서 1월 17일 1박, 성인 2명 1객실로 조회한 금연실 최저가(세금 포함, 엔)이고, 컴포트 호텔만 조식 포함이에요. 평점, 편의시설, 후기는 11월 18일 구글 호텔 페이지에서 요약했어요. 예약할 때 가격이 달라질 수 있어요.</p></section>';
 }
 function shopSec(){
  return '<section id="shop"><h2>쇼핑</h2><p class="lede">가와라마치 숙소에서 다 걸어갈 수 있어요. 일요일 오후 자유 시간에 몰아서 보면 돼요.</p>'
@@ -829,10 +908,11 @@ function render(){
  +'<section><h2>혈당 스파이크 조심</h2><p class="lede">사흘 동안 우동 일곱 그릇, 토요일 오전에만 세 그릇이에요. 흰 면을 빈속에 연달아 먹으면 혈당이 확 올랐다가 떨어져서 오후에 졸리고 처져요.</p><div class="card"><div class="tips">'+'<div><b>면보다 반찬 먼저</b><span>우엉·채소 튀김, 날달걀, 어묵 같은 걸 먼저 몇 입 먹고 면을 먹어요. 가마타마의 달걀도 도움이 돼요.</span></div>'+'<div><b>무조건 소(1玉)</b><span>대(2玉)는 참아요. 소 세 그릇이 일반 식당 두 그릇쯤이에요.</span></div>'+'<div><b>먹고 나서 10분 걷기</b><span>가게 주변을 한 바퀴 돌고 차에 타요. 지치부가하마 모래사장 산책도 여기에 들어가요.</span></div>'+'<div><b>국물은 조금만, 튀김은 하나만</b><span>튀김을 고르면 면을 줄여요.</span></div>'+'<div><b>음료는 물이나 녹차</b><span>편의점 단 음료와 단팥빵은 우동 사이에 넣지 않아요.</span></div>'+'<div><b>그릇 사이 간격 두기</b><span>오전 세 집은 한 시간쯤씩 떨어져 있어요. 줄 서는 시간도 쉬는 시간이에요.</span></div>'+'</div></div><p class="small">당뇨가 있거나 혈당 관리 중인 사람은 각자 평소 관리법을 우선으로 해요.</p></section>'
  +moveSec()+carSec()+staySec()+shopSec()+buySec()+taxSec()+tipSec()
  +'<section id="cost"><h2>예상 비용</h2><div class="card"><ul class="costs">'
- +'<li><span>왕복 항공권<small>1인, 11월 17일 검색 기준</small></span><b class="num">346,701원</b></li>'
+ +'<li><span>왕복 항공권<small>1인, 11월 17일 검색 기준. 예슬·무연 커플은 항공편이 달라요</small></span><b class="num">346,701원</b></li>'
  +'<li><span>공항 리무진 버스<small>1인 왕복, 내리는 정류장에 따라 달라요</small></span><b class="num">1,800~2,000엔</b></li>'
- +'<li><span>렌터카, 기름값, 통행료<small>일행이 같이 나눠요</small></span><b>예약 후 공유</b></li>'
- +'<li><span>숙소<small>2인 1객실, 3박 합계, 11월 18일 구글 호텔 조회 기준</small></span><b class="num">약 20만~50만원</b></li>'
+ +'<li><span>에어비앤비 2박 (1/15~17)<small>A~C안 기준, 1인박으로 나눈 커플당 금액. 예슬·무연은 1박이라 절반쯤이에요</small></span><b class="num">약 21만~28만원</b></li>'
+ +'<li><span>일요일 밤 호텔 (1/17)<small>3커플, 2인 1실 1박, 12월 1일 라쿠텐 조회 기준</small></span><b class="num">7,832~18,900엔</b></li>'
+ +'<li><span>렌터카, 기름값, 통행료, 주차<small>8인승 미니밴, 토요일에 탄 8명이 나눠요</small></span><b>예약 후 공유</b></li>'
  +'<li><span>우동<small>대부분 한 그릇 200~600엔, 현금</small></span><b>각자</b></li>'
  +'</ul></div></section>'
  +'<section id="pack"><h2>챙길 것</h2><p class="lede">체크해 두면 이 기기에서 다음에 열어도 남아 있어요.</p>'+pack()+'</section>'
