@@ -344,6 +344,16 @@ body.has-dock main.col{padding-bottom:110px}
 .spec b{display:block;font-size:var(--t-m);font-weight:800}
 .nights.two{grid-template-columns:repeat(3,1fr)}
 .nights.one{grid-template-columns:1fr}
+.rooms{display:grid;gap:6px}
+.rooms div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--bg);border-radius:var(--r-s);padding:9px 12px}
+.rooms b{font-size:var(--t-m);font-weight:800}
+.rooms span{grid-column:1;font-size:var(--t-s);color:var(--sub);line-height:1.5}
+.rooms em{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;font-size:var(--t-xs);font-weight:800;color:var(--mint-deep);white-space:nowrap}
+.split-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px 0}
+.split-h b{font-size:var(--t-ms);font-weight:800}
+.split-h span{font-size:var(--t-xs);color:var(--sub)}
+.more summary{cursor:pointer;padding:14px 18px;font-size:var(--t-ms);font-weight:800}
+.more[open] summary{border-bottom:1px solid var(--rule)}
 .hbody .hmap+.hmap{margin-top:-2px}
 
 /* 날씨 칸 */
@@ -610,7 +620,7 @@ function carSec(){
  +'<li><span>우리 일정 요금<small>27시간 반이라 7시간 요금보다 올라가요. 위 날짜로 검색해서 확정되면 여기 적을게요.</small></span><b>예약 후 공유</b></li>'
  +'<li><span>버짓 렌터카 다카마쓰역 앞 영업시간<small>08:00 픽업이 돼요. 다른 가게도 예약 전에 시간 확인해요.</small></span><b class="num">08:00~19:00</b></li>'
  +'</ul></div>'
- +'<p class="small">토요일 밤에는 숙소 근처 공영 주차장에 세워요(숙소 칸 참고). 일본은 차가 왼쪽으로 다니고, 운전석이 오른쪽이에요.</p></section>';
+ +'<p class="small">토요일 밤에는 숙소(UMI NEST) 차고에 무료로 세워요. 높이 2.5m까지예요. 일본은 차가 왼쪽으로 다니고, 운전석이 오른쪽이에요.</p></section>';
 }
 var HOTELS=[
  {n:'도미인 다카마쓰',q:'ドーミーイン高松',area:'가와라마치, 마루가메마치 상점가 2분',rate:'4.1',cnt:'1,465',p:[90297,157167,112871],
@@ -664,6 +674,12 @@ var HOTELS=[
 ];
 var Y17={'도미인 다카마쓰':16000,'도미인 다카마쓰 중앙공원 앞':18900,'다이와 로이넷 호텔 다카마쓰':13774,'코코 호텔 다카마쓰':9998,'위베이스 다카마쓰':11600,'다카마쓰 파크 호텔':7832,'컴포트 호텔 다카마쓰':10400,'JR 호텔 클레멘트 다카마쓰':16600};
 var AB='https://www.airbnb.co.kr/rooms/',ABQ='?check_in=2027-01-15&check_out=2027-01-17&adults=8',MC='https://a0.muscache.com/im/pictures/hosting/';
+var UMI={url:'https://www.airbnb.co.kr/rooms/1714456390830447490?check_in=2027-01-15&check_out=2027-01-17&adults=6',
+ img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1714456390830447490/original/3b73e2f1-6cde-4c5f-b59a-a251e45567b9.png?im_w=720',
+ pay:[['3커플 커플당 (6명 예약 + 토요일 2명 추가)','6명 2박 104,014엔을 셋이 나눠요',34671],
+      ['예슬·무연 (6명 예약 + 토요일 2명 추가)','토요일 추가 2명분. 8명과 6명 요금 차이 34,090엔의 절반으로 예상해요',17045],
+      ['3커플 커플당 (처음부터 8명 예약)','8명 2박 138,104엔을 1인박(14)으로 나눠 4인박씩',39458],
+      ['예슬·무연 (처음부터 8명 예약)','2인박',19730]]};
 var STAYS=[
  {k:'A',n:'리쓰린 공원 옆 집 2채',tag:'가성비 추천',area:'JR 리쓰린코엔기타구치역 근처, 가와라마치역까지 1.6km쯤',rate:'4.96',cnt:'52',price:722861,
   img:MC+'Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDIzOTEwNDk=/original/427f57d9-d54d-4b7d-b7f6-7cf896667456.jpeg',
@@ -701,34 +717,45 @@ var STAYS=[
   con:['후보 중 가장 비싸요','침대는 더블 3개뿐이고 나머지는 이불이에요','주차는 근처 유료 주차장이에요'],
   links:[['1655186186218771900','숙소 보기']]}
 ];
-function stayCard(h,i){
- var links=h.links.map(function(l){return '<a class="hmap" href="'+esc(AB+l[0]+ABQ.replace('adults=8','adults='+(h.q4?4:8)))+'" target="_blank" rel="noopener">에어비앤비에서 '+l[1]+'</a>'}).join('');
- return '<article class="card hotel" id="s'+h.k+'"><figure class="hphoto"><img src="'+esc(h.img+'?im_w=720')+'" alt="'+h.n+'" loading="lazy" referrerpolicy="no-referrer" width="720" height="480"></figure><div class="hbody">'
- +'<div class="htop"><h3><span class="sk">'+h.k+'</span>'+h.n+(h.tag?' <em class="stag">'+h.tag+'</em>':'')+'</h3><span class="score num">★ '+h.rate+'<small>후기 '+h.cnt+'개</small></span></div>'
- +'<p class="where">'+h.area+'</p>'
- +'<ul class="spec">'+h.spec.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join('')+'</ul>'
- +'<ul class="chips">'+h.am.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'
- +'<div class="pc"><div><b>좋은 점</b><ul>'+h.pro.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="con"><b>아쉬운 점</b><ul>'+h.con.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'
- +'<div class="nights two num"><div><span>2박 총액</span><b>'+won(h.price)+'</b></div><div class="sum"><span>3커플 커플당</span><b>'+won(Math.round(h.price/14*4))+'</b></div><div class="sum"><span>예슬·무연</span><b>'+won(Math.round(h.price/14*2))+'</b></div></div>'
- +links+'</div></article>';
-}
 function staySec(){
  var smin=Math.min.apply(null,STAYS.map(function(h){return h.price})),smax=Math.max.apply(null,STAYS.map(function(h){return h.price}));
  var sord=STAYS.map(function(h,i){return i}).sort(function(a,b){return STAYS[a].price-STAYS[b].price});
  var hmin=Math.min.apply(null,HOTELS.map(function(h){return Y17[h.n]})),hmax=Math.max.apply(null,HOTELS.map(function(h){return Y17[h.n]}));
  var hord=HOTELS.map(function(h,i){return i}).sort(function(a,b){return Y17[HOTELS[a].n]-Y17[HOTELS[b].n]});
- return '<section id="stay"><h2>숙소</h2><p class="lede">금요일과 토요일 두 밤은 에어비앤비에서 다 같이 자요. 금요일은 3커플, 토요일은 예슬·무연 커플까지 4커플이에요. 일요일 밤은 3커플이 각자 호텔을 잡아요.</p>'
- +'<div class="nightbar num" role="img" aria-label="15일 금요일과 16일 토요일은 에어비앤비, 17일 일요일은 각자 호텔"><div class="ab"><span>1/15 금</span><b>에어비앤비</b><em>3커플</em></div><div class="ab"><span>1/16 토</span><b>에어비앤비</b><em>4커플</em></div><div class="ht"><span>1/17 일</span><b>각자 호텔</b><em>3커플</em></div></div>'
- +'<h3 class="subh">1월 15~17일 에어비앤비</h3><p class="small">욕실이 많은 곳 위주로 골랐어요. 시내에 침실 4개, 욕실 2개 이상인 집이 거의 없어서, 집 두 채를 붙여 쓰거나 가까운 숙소 두 곳을 나눠 잡는 방법이 욕실 문제를 가장 확실하게 풀어요. 차는 토요일 밤 공영 주차장에 세워요.</p>'
- +'<div class="card cmp"><div class="cmp-h"><span>숙소, 2박 총액이 싼 순서</span><span>평점</span><span>2박 총액(원)</span></div><ol>'
- +sord.map(function(i){var h=STAYS[i];return '<li'+(h.price===smin?' class="low"':'')+'><a href="#s'+h.k+'"><span class="nm"><b>'+h.k+'. '+h.n+'</b><small>욕실 '+h.spec[1][1]+'</small></span><span class="rt num">★ '+h.rate.split(' ')[0]+'</span><span class="tot num"><b>'+won(h.price)+'</b><span class="bar"><i style="width:'+Math.round(h.price/smax*100)+'%"></i></span></span></a></li>'}).join('')+'</ol></div>'
- +STAYS.map(stayCard).join('')
- +'<div class="card"><ul class="kv">'
- +'<li><span>나눠 내는 법<small>1박마다 묵은 사람 수로 나눠요. 금요일 6명, 토요일 8명이라 모두 14인박이고, 3커플은 커플당 4인박, 예슬·무연은 2인박이에요.</small></span><b>14인박</b></li>'
- +'<li><span>예약 인원<small>처음부터 8명으로 예약해요(B, C는 숙소마다 4명). 외국인은 모두 여권을 등록해서, 둘째 날 오는 두 사람도 미리 호스트에게 알려요.</small></span><b>8명</b></li>'
- +'<li><span>결제 통화<small>에어비앤비는 숙소 통화와 다른 통화로 내면 환전 수수료를 따로 받아요. 결제 화면에서 엔화로 바꾸고, 해외 결제 수수료가 없는 카드(트래블 카드 등)로 내는 게 보통 가장 싸요. 결제 직전에 원화와 엔화 금액을 한 번 비교해 봐요.</small></span><b>엔화</b></li>'
- +'<li><span>공영 주차장 (토요일 밤 1대)<small>가와라마치역 지하 시영주차장은 밤 최대 800엔쯤, 높이 2.0m까지예요. 마루가메마치 쪽 Times 주차장은 2.1m까지 들어가요. 빌릴 미니밴 높이를 확인해요.</small></span><b class="num">800엔~</b></li>'
+ return '<section id="stay"><h2>숙소</h2><p class="lede">금요일과 토요일 두 밤은 UMI NEST에서 다 같이 자요. 금요일은 3커플, 토요일은 예슬·무연 커플까지 4커플이에요. 일요일 밤은 3커플이 각자 호텔을 잡아요.</p>'
+ +'<div class="nightbar num" role="img" aria-label="15일 금요일과 16일 토요일은 UMI NEST, 17일 일요일은 각자 호텔"><div class="ab"><span>1/15 금</span><b>UMI NEST</b><em>3커플</em></div><div class="ab"><span>1/16 토</span><b>UMI NEST</b><em>4커플</em></div><div class="ht"><span>1/17 일</span><b>각자 호텔</b><em>3커플</em></div></div>'
+ +'<h3 class="subh">1월 15~17일 UMI NEST <span class="stag">확정</span></h3>'
+ +'<article class="card hotel" id="umi"><figure class="hphoto"><img src="'+esc(UMI.img)+'" alt="UMI NEST" loading="lazy" referrerpolicy="no-referrer" width="720" height="480"></figure><div class="hbody">'
+ +'<div class="htop"><h3>UMI NEST</h3><span class="score num">★ 5.0<small>후기 40개</small></span></div>'
+ +'<p class="where">다카마쓰역 걸어서 8분, 효고마치 상점가 3분. 노천탕이 있는 건물 한 채를 우리만 써요.</p>'
+ +'<ul class="spec"><li><span>침실</span><b>2개 (방마다 4명)</b></li><li><span>화장실</span><b>3개 (방마다 1개)</b></li><li><span>씻는 곳</span><b>욕실 1 + 노천탕</b></li><li><span>허가</span><b>第40494号</b></li></ul>'
+ +'<ul class="chips"><li>전용 노천탕</li><li>무료 차고 1대</li><li>다이슨 드라이어 2대</li><li>세탁 건조기</li><li>55인치 TV</li><li>Pola 어메니티</li></ul>'
+ +'<div class="rooms"><div><b>2층 게스트룸 1 · 서양식</b><span>싱글 침대 4개, 방 안 세면대·화장실, 소파</span><em>금 3명 · 토 4명</em></div>'
+ +'<div><b>2층 게스트룸 2 · 일본식</b><span>접이식 매트리스 4개, 방 안 세면대·화장실</span><em>금 3명 · 토 4명</em></div>'
+ +'<div><b>1층</b><span>거실·주방, 욕실(욕조), 화장실, 테라스 노천탕과 야외 샤워, 차고</span><em>다 같이</em></div></div>'
+ +'<p class="rv"><b>방 나누기</b>남자 4명, 여자 4명이 방을 하나씩 써요. 어느 방을 누가 쓸지는 단톡방에서 정해요.</p>'
+ +'<a class="hmap" href="'+esc(UMI.url)+'" target="_blank" rel="noopener">에어비앤비에서 UMI NEST 보기</a>'
+ +'</div></article>'
+ +'<div class="card"><div class="split-h"><b>나눠 내는 금액</b><span>100엔 = 829.33원 (12월 1일) 기준</span></div><ul class="kv">'
+ +UMI.pay.map(function(r){return '<li><span>'+r[0]+'<small>'+r[1]+'</small></span><b class="num">'+won(r[2])+'엔<small>약 '+won(Math.round(r[2]*8.2933))+'원</small></b></li>'}).join('')
  +'</ul></div>'
+ +'<div class="card"><ol class="steps">'
+ +'<li><b>호스트에게 먼저 메시지</b><span>금요일 6명, 토요일 8명이라고 알리고, 6명으로 예약한 뒤 토요일만 2명 추가가 되는지 물어봐요. 안 되면 처음부터 8명으로 예약해요.</span></li>'
+ +'<li><b>엔화로 결제</b><span>결제 화면에서 통화를 엔화로 바꾸고, 해외 결제 수수료가 없는 카드로 내요.</span></li>'
+ +'<li><b>1월 12일까지 이불 인원 알리기</b><span>일본식 방 이불은 숙박 3일 전까지 알려야 준비돼요. 금요일 3명, 토요일 4명이에요.</span></li>'
+ +'<li><b>여권 정보 미리 제출</b><span>묵는 사람 모두 여권을 등록해요. 토요일에 오는 두 사람도 같이 내요.</span></li>'
+ +'</ol></div>'
+ +'<div class="card"><ul class="kv">'
+ +'<li><span>주차<small>숙소 차고에 1대, 높이 2.5m까지. 체크인 날 15:00부터 체크아웃 날 10:00까지만 세울 수 있어요.</small></span><b>무료</b></li>'
+ +'<li><span>노천탕<small>사방이 다 가려진 구조가 아니라 수영복이나 수건을 둘러요. 밤 9시 이후에는 조용히 써요.</small></span><b>수영복</b></li>'
+ +'<li><span>수건<small>연박이라도 새로 안 줘요. 토요일에 세탁 건조기로 빨아 써요.</small></span><b>직접 세탁</b></li>'
+ +'<li><span>주방<small>조미료와 식재료가 없어요. 숙소에서 한잔하려면 편의점에서 사 가요.</small></span><b>장보기</b></li>'
+ +'<li><span>소음<small>시내라 길 소리가 들릴 수 있어요. 귀마개가 준비돼 있어요.</small></span><b>귀마개</b></li>'
+ +'</ul></div>'
+ +'<details class="card more"><summary>검토했던 다른 숙소</summary><ul class="kv">'
+ +STAYS.map(function(h){return '<li><span>'+h.n+'<small>'+h.area+', 욕실 '+h.spec[1][1]+'</small></span><b class="num">'+won(h.price)+'원<small>2박, 12월 1일 조회</small></b></li>'}).join('')
+ +'<li><span>리쓰린 공원 도보 7분 4침실<small>커플마다 방, 욕실 1, 밤 8시 이후 소음 금지</small></span><b class="num">187,500엔<small>2박 8명</small></b></li>'
+ +'</ul></details>'
  +'<h3 class="subh">1월 17일 일요일 밤 호텔 (3커플)</h3>'
  +'<div class="areas"><div class="card area"><h3>가와라마치</h3><p>상점가, 식당, 술집이 모여 있는 번화가예요. 일요일 오후 쇼핑하고 들어가기 편해요.</p><span class="for">밤에 놀기 좋아요</span></div>'
  +'<div class="card area"><h3>다카마쓰역 주변</h3><p>리무진 버스 종점이 있어요. 월요일 아침 공항 가기 편해요.</p><span class="for">공항 가기 편해요</span></div></div>'
@@ -746,7 +773,7 @@ function staySec(){
   +'<div class="nights one num"><div class="sum'+(y===hmin?' low':'')+'"><span>1/17 일 1박, 2인 1실</span><b>'+won(y)+'엔</b></div></div>'
   +'<a class="hmap" href="'+esc(gq(h.q))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>구글 지도에서 위치 보기</a>'
   +'</div></article>'}).join('')
- +'<p class="small">에어비앤비 가격은 12월 1일 1월 15~17일, 성인 8명(B, C는 숙소마다 4명)으로 조회한 수수료 포함 총액이에요. 커플당 금액은 1인박으로 나눈 값이에요. 허가번호는 다카마쓰시 보건소의 여관업 허가번호예요. 호텔 가격은 12월 1일 라쿠텐 트래블에서 1월 17일 1박, 성인 2명 1객실로 조회한 금연실 최저가(세금 포함, 엔)이고, 컴포트 호텔만 조식 포함이에요. 평점, 편의시설, 후기는 11월 18일 구글 호텔 페이지에서 요약했어요. 예약할 때 가격이 달라질 수 있어요.</p></section>';
+ +'<p class="small">UMI NEST 금액은 12월 1일 에어비앤비에서 1월 15~17일로 조회한 수수료 포함 총액(6명 104,014엔, 8명 138,104엔)이고, 토요일 2명 추가 요금은 호스트 답을 받으면 고칠게요. 허가번호는 다카마쓰시 보건소의 여관업 허가번호예요. 호텔 가격은 12월 1일 라쿠텐 트래블에서 1월 17일 1박, 성인 2명 1객실로 조회한 금연실 최저가(세금 포함, 엔)이고, 컴포트 호텔만 조식 포함이에요. 평점, 편의시설, 후기는 11월 18일 구글 호텔 페이지에서 요약했어요. 예약할 때 가격이 달라질 수 있어요.</p></section>';
 }
 function shopSec(){
  return '<section id="shop"><h2>쇼핑</h2><p class="lede">가와라마치 숙소에서 다 걸어갈 수 있어요. 일요일 오후 자유 시간에 몰아서 보면 돼요.</p>'
@@ -910,7 +937,7 @@ function render(){
  +'<section id="cost"><h2>예상 비용</h2><div class="card"><ul class="costs">'
  +'<li><span>왕복 항공권<small>1인, 11월 17일 검색 기준. 예슬·무연 커플은 항공편이 달라요</small></span><b class="num">346,701원</b></li>'
  +'<li><span>공항 리무진 버스<small>1인 왕복, 내리는 정류장에 따라 달라요</small></span><b class="num">1,800~2,000엔</b></li>'
- +'<li><span>에어비앤비 2박 (1/15~17)<small>A~C안 기준, 1인박으로 나눈 커플당 금액. 예슬·무연은 1박이라 절반쯤이에요</small></span><b class="num">약 21만~28만원</b></li>'
+ +'<li><span>UMI NEST 2박 (1/15~17)<small>3커플 커플당 금액. 예슬·무연은 17,045~19,730엔. 예약 방법에 따라 달라요(숙소 칸 참고)</small></span><b class="num">34,671~39,458엔</b></li>'
  +'<li><span>일요일 밤 호텔 (1/17)<small>3커플, 2인 1실 1박, 12월 1일 라쿠텐 조회 기준</small></span><b class="num">7,832~18,900엔</b></li>'
  +'<li><span>렌터카, 기름값, 통행료, 주차<small>8인승 미니밴, 토요일에 탄 8명이 나눠요</small></span><b>예약 후 공유</b></li>'
  +'<li><span>우동<small>대부분 한 그릇 200~600엔, 현금</small></span><b>각자</b></li>'
